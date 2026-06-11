@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sánguches de Amin - Sándwiches de miga artesanales, frescos y súper tiernos en el instituto. Jamón y queso premium por solo $2000 ARS. ¡Pedí el tuyo por WhatsApp!">
-    <meta name="keywords" content="sanguches, sandwiches de miga, jamon y queso, comida estudiante, la plata, buenos aires, sanguches de amin">
+    <meta name="description" content="Sánguches de Amin - Sándwiches de milanesa crujientes y de miga artesanales, frescos y sabrosos en el instituto. ¡Pedí el tuyo y una Coca Chica por WhatsApp!">
+    <meta name="keywords" content="sanguches, sandwiches de milanesa, sandwiches de miga, coca cola, comida estudiante, la plata, buenos aires, sanguches de amin">
     <meta name="author" content="Sánguches de Amin">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Sánguches de Amin | Frescura artesanal al instante">
-    <meta property="og:description" content="Los clásicos sándwiches de miga de jamón y queso, hechos hoy mismo. ¡Súper tiernos por solo $2000 ARS!">
-    <meta property="og:image" content="sanguches_miga.png">
+    <meta property="og:title" content="Sánguches de Amin | Milanesas y Miga frescos al instante">
+    <meta property="og:description" content="SándwicheLde milanesa crujientes y de miga tiernos, hechos hoy mismo. ¡Desde $2000 ARS!">
+    <meta property="og:image" content="sanguche_milaneL.png">
     
-    <title>Sánguches de Amin | Sándwiches de Miga Frescos y Caseros</title>
+    <title>Sánguches de Amin | Sándwiches de Milanesa y Miga Frescos</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,12 +112,31 @@
             <div class="hero-container">
                 <div class="hero-content">
                     <span class="badge">🥪 Emprendimiento Estudiantil</span>
-                    <h1 class="hero-title">Los más frescos, tiernos y <span>del día</span>.</h1>
-                    <p class="hero-subtitle">Sándwiches de miga 100% artesanales de Jamón y Queso premium. Hechos hoy para salvar tu almuerzo en el instituto.</p>
-                    
-                    <div class="price-hero">
-                        <span class="price-label">Precio por unidad:</span>
-                        <span class="price-value">$2000 <span class="currency">ARS</span></span>
+
+                    <!-- Carousel de texto: Slide Milanesa -->
+                    <div class="hero-slide hero-slide-active" id="hero-slide-mila">
+                        <h1 class="hero-title">Los más crujientes, sabrosos y <span>del día</span>.</h1>
+                        <p class="hero-subtitle">Sándwiches de milanesa súper abundantes con lechuga y tomate en pan francés tierno. ¡Hechos hoy para salvar tu almuerzo en el instituto!</p>
+                        <div class="price-hero">
+                            <span class="price-label">Precio por unidad:</span>
+                            <span class="price-value">$4.000 <span class="currency">ARS</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Carousel de texto: Slide Miga -->
+                    <div class="hero-slide" id="hero-slide-miga">
+                        <h1 class="hero-title">Los más frescos, tiernos y <span>del día</span>.</h1>
+                        <p class="hero-subtitle">Sándwiches de miga 100% artesanales de Jamón y Queso premium. Hechos hoy para salvar tu almuerzo en el instituto.</p>
+                        <div class="price-hero">
+                            <span class="price-label">Precio por unidad:</span>
+                            <span class="price-value">$2.000 <span class="currency">ARS</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Indicadores del carousel -->
+                    <div class="hero-carousel-indicators">
+                        <button class="hero-indicator active" id="hero-ind-mila" aria-label="Ver Milanesa"></button>
+                        <button class="hero-indicator" id="hero-ind-miga" aria-label="Ver Miga"></button>
                     </div>
 
                     <div class="hero-cta-group">
@@ -127,7 +146,7 @@
                             </svg>
                             Calcular mi pedido
                         </a>
-                        <a href="https://wa.me/5493704269187?text=Hola%20Amin,%20quiero%20hacer%20un%20pedido%20de%20s%C3%A1nguches%20de%20miga!" target="_blank" rel="noopener" class="btn btn-secondary btn-lg btn-whatsapp">
+                        <a href="https://wa.me/5493704269187?text=Hola%20Amin,%20quiero%20hacer%20un%20pedido!" target="_blank" rel="noopener" class="btn btn-secondary btn-lg btn-whatsapp">
                             Pedir directo por WhatsApp
                         </a>
                     </div>
@@ -150,12 +169,16 @@
                 
                 <div class="hero-image-wrapper">
                     <div class="hero-image-card">
-                        <img src="sanguches_miga.png" alt="Sándwiches de miga frescos de Jamón y Queso - Sánguches de Amin" class="hero-img">
+                        <!-- Imagen Milanesa -->
+                        <img src="sanguche_milanesa.png" alt="Sándwiches de milanesa" class="hero-img hero-img-slide hero-img-active" id="hero-img-mila">
+                        <!-- Imagen Miga -->
+                        <img src="sanguches_miga.png" alt="Sándwiches de miga" class="hero-img hero-img-slide" id="hero-img-miga">
+                        
                         <div class="image-overlay-badge">
                             <span class="overlay-emoji">🔥</span>
                             <div class="overlay-text-group">
-                                <span class="overlay-title">¡El favorito!</span>
-                                <span class="overlay-desc">Miga de Jamón & Queso</span>
+                                <span class="overlay-title" id="hero-overlay-title">¡El preferido!</span>
+                                <span class="overlay-desc" id="hero-overlay-desc">Milanesa de Carne o Pollo</span>
                             </div>
                         </div>
                     </div>
@@ -172,14 +195,35 @@
                 </div>
                 <div class="urgency-content">
                     <p class="urgency-title">¡Aviso diario en tiempo real!</p>
-                    <p class="urgency-text">Ya salieron los sándwiches de hoy. Tanda limitada de 15 a 30 unidades. <strong class="highlight-yellow">¡Se agotan rápido!</strong></p>
+                    <p class="urgency-text">Ya salieron los sándwiches de hoy. Tanda limitada. <strong class="highlight-yellow">¡Se agotan rápido!</strong></p>
                 </div>
-                <div class="stock-display">
-                    <span class="stock-label">Quedan disponibles:</span>
-                    <div class="stock-progress-container">
-                        <div class="stock-progress-bar" style="width: 27%;"></div>
+                <div class="urgency-stock-wrapper">
+                    <!-- Toggle para los Stocks -->
+                    <div class="stock-toggle-wrapper">
+                        <div class="stock-toggle-buttons">
+                            <button type="button" class="stock-toggle-btn active" id="stock-toggle-btn-mila">🥩 Milas</button>
+                            <button type="button" class="stock-toggle-btn" id="stock-toggle-btn-miga">🧀 Migas</button>
+                        </div>
                     </div>
-                    <span class="stock-count"><strong id="live-stock">8</strong> / 30 u.</span>
+
+                    <div class="stock-displays-row">
+                        <!-- Stock Milanesa -->
+                        <div class="stock-display stock-display-active" id="stock-card-mila">
+                            <span class="stock-label">🥩 Milanesa:</span>
+                            <div class="stock-progress-container">
+                                <div class="stock-progress-bar" id="stock-bar-mila" style="width: 27%;"></div>
+                            </div>
+                            <span class="stock-count"><strong id="live-stock-mila">8</strong> / 30 u.</span>
+                        </div>
+                        <!-- Stock Miga -->
+                        <div class="stock-display" id="stock-card-miga">
+                            <span class="stock-label">🧀 Miga:</span>
+                            <div class="stock-progress-container">
+                                <div class="stock-progress-bar" id="stock-bar-miga" style="width: 50%;"></div>
+                            </div>
+                            <span class="stock-count"><strong id="live-stock-miga">15</strong> / 30 u.</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -189,95 +233,121 @@
             <div class="section-container">
                 <div class="section-header">
                     <span class="section-tag">El Menú</span>
-                    <h2 class="section-title">El Clásico Que No Falla</h2>
-                    <p class="section-subtitle">Pan de miga súper tierno y húmedo, jamón seleccionado, queso Tybo y un aderezo artesanal con el secreto de la casa.</p>
+                    <h2 class="section-title">Armá tu Pedido</h2>
+                    <p class="section-subtitle">Elegí la cantidad de sánguches y bebidas para hoy. ¡Todo preparado fresco y en el día!</p>
                 </div>
 
-                <div class="menu-grid">
-                    <!-- Product Description Card -->
-                    <div class="product-card">
-                        <div class="product-header">
-                            <span class="product-title">Sándwich de Miga Clásico</span>
-                            <span class="product-price">$2000 <span class="unit">c/u</span></span>
+                <div class="menu-products-grid">
+                    <!-- Producto 1: Sánguche de Milanesa -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="sanguche_milanesa.png" alt="Sánguche de Milanesa">
+                            <span class="menu-item-badge">$4.000 c/u</span>
                         </div>
-                        <div class="product-details">
-                            <div class="detail-row">
-                                <span class="detail-bullet">🍞</span>
-                                <div class="detail-text-group">
-                                    <strong>Pan de Miga Extra Suave:</strong>
-                                    <p>Húmedo en su punto justo, no se seca.</p>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-name">Sánguche de Milanesa</h3>
+                            <p class="menu-item-desc">Milanesa súper crujiente con lechuga fresca y tomate en pan francés tierno.</p>
+                            
+                            <!-- Opción Carne o Pollo -->
+                            <div class="type-selector-wrapper">
+                                <span class="control-label">Variedad:</span>
+                                <div class="type-selectors">
+                                    <button type="button" class="type-btn active" id="mila-type-carne">Carne</button>
+                                    <button type="button" class="type-btn" id="mila-type-pollo">Pollo</button>
                                 </div>
                             </div>
-                            <div class="detail-row">
-                                <span class="detail-bullet">🧀</span>
-                                <div class="detail-text-group">
-                                    <strong>Relleno Abundante:</strong>
-                                    <p>Capas equilibradas de jamón cocido seleccionado y queso premium.</p>
-                                </div>
-                            </div>
-                            <div class="detail-row">
-                                <span class="detail-bullet">👩‍🍳</span>
-                                <div class="detail-text-group">
-                                    <strong>Elaboración Artesanal:</strong>
-                                    <p>Preparados bajo estrictas normas de higiene cada mañana.</p>
+
+                            <div class="menu-item-controls">
+                                <span class="control-label">Cantidad:</span>
+                                <div class="stepper-mini">
+                                    <button type="button" class="stepper-mini-btn" id="mila-minus" aria-label="Restar Milanesa">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                    </button>
+                                    <span class="stepper-mini-val" id="qty-mila">2</span>
+                                    <button type="button" class="stepper-mini-btn" id="mila-plus" aria-label="Sumar Milanesa">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                    </button>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Calculator Card -->
-                    <div class="calculator-card">
-                        <h3 class="calc-title">Armá tu pedido y calculá el precio</h3>
-                        <p class="calc-desc">Elegí la cantidad de sándwiches que querés pedir hoy:</p>
-                        
-                        <!-- Quick Selectors -->
-                        <div class="quick-selectors">
-                            <button type="button" class="quick-btn active" data-qty="6">
-                                <strong>6 unidades</strong>
-                                <span>Ideal Almuerzo ($12K)</span>
-                            </button>
-                            <button type="button" class="quick-btn" data-qty="12">
-                                <strong>12 unidades</strong>
-                                <span>Para Compartir ($24K)</span>
-                            </button>
-                            <button type="button" class="quick-btn" data-qty="20">
-                                <strong>20 unidades</strong>
-                                <span>Estudio / Grupo ($40K)</span>
-                            </button>
+                    <!-- Producto 2: Sánguche de Miga -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <img src="sanguches_miga.png" alt="Sánguches de Miga Clásicos">
+                            <span class="menu-item-badge">$2.000 c/u</span>
                         </div>
-
-                        <!-- Stepper -->
-                        <div class="stepper-container">
-                            <button type="button" class="stepper-btn" id="btn-minus" aria-label="Disminuir cantidad">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                            </button>
-                            <div class="stepper-value-wrapper">
-                                <span id="calc-qty">6</span>
-                                <span class="stepper-label">sánguches</span>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-name">Sánguche de Miga</h3>
+                            <p class="menu-item-desc">El clásico de Jamón &amp; Queso, húmedo, tierno y hecho en el día.</p>
+                            
+                            <div class="menu-item-controls">
+                                <span class="control-label">Cantidad:</span>
+                                <div class="stepper-mini">
+                                    <button type="button" class="stepper-mini-btn" id="miga-minus" aria-label="Restar Miga">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                    </button>
+                                    <span class="stepper-mini-val" id="qty-miga">0</span>
+                                    <button type="button" class="stepper-mini-btn" id="miga-plus" aria-label="Sumar Miga">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                    </button>
+                                </div>
                             </div>
-                            <button type="button" class="stepper-btn" id="btn-plus" aria-label="Incrementar cantidad">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                            </button>
                         </div>
+                    </div>
 
-                        <!-- Price summary -->
-                        <div class="calc-summary">
-                            <span class="summary-label">Total a abonar:</span>
-                            <span class="summary-total" id="calc-total">$12.000 <span class="currency-label">ARS</span></span>
+                    <!-- Producto 3: Bebida Coca-Cola Chica -->
+                    <div class="menu-item-card">
+                        <div class="menu-item-image">
+                            <div class="coke-svg-placeholder">
+                                <span class="coke-emoji">🥤</span>
+                            </div>
+                            <span class="menu-item-badge">$1.500 c/u</span>
                         </div>
-
-                        <!-- Custom CTA Button -->
-                        <a href="#" id="whatsapp-cta" target="_blank" rel="noopener" class="btn btn-whatsapp-calc">
-                            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.73-1.45L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.59 1.977 14.113.953 11.488.953c-5.43 0-9.85 4.37-9.854 9.798-.002 1.973.518 3.9 1.5 5.62l-.982 3.585 3.693-.956zm11.458-7.71c-.265-.13-1.564-.77-1.805-.857-.242-.088-.419-.13-.596.13-.177.265-.685.857-.839 1.034-.155.177-.308.2-.573.07-.265-.13-1.12-.412-2.133-1.31-.787-.7-1.318-1.566-1.472-1.832-.155-.266-.016-.409.117-.541.12-.12.265-.31.398-.464.133-.155.177-.265.265-.443.088-.177.044-.332-.022-.464-.066-.13-.596-1.436-.816-1.967-.215-.518-.432-.447-.596-.456-.155-.008-.332-.01-.508-.01-.177 0-.464.066-.707.332-.243.265-.928.907-.928 2.21 0 1.302.95 2.56 1.08 2.738.133.177 1.87 2.854 4.53 4.002.633.273 1.127.436 1.512.559.635.2 1.213.171 1.67.102.51-.078 1.564-.638 1.785-1.257.221-.619.221-1.15.155-1.257-.067-.107-.243-.177-.508-.308z"/>
-                            </svg>
-                            Pedir por WhatsApp
-                        </a>
-
-                        <div class="delivery-notice">
-                            <span class="delivery-icon">📍</span>
-                            <p class="delivery-text">Entrega inmediata en el patio del instituto o coordinamos por la zona.</p>
+                        <div class="menu-item-content">
+                            <h3 class="menu-item-name">Coca-Cola Chica</h3>
+                            <p class="menu-item-desc">Lata o botellita bien helada para acompañar tu almuerzo.</p>
+                            
+                            <div class="menu-item-controls" style="margin-top: auto; padding-top: 1.5rem;">
+                                <span class="control-label">Cantidad:</span>
+                                <div class="stepper-mini">
+                                    <button type="button" class="stepper-mini-btn" id="coca-minus" aria-label="Restar Coca">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                    </button>
+                                    <span class="stepper-mini-val" id="qty-coca">1</span>
+                                    <button type="button" class="stepper-mini-btn" id="coca-plus" aria-label="Sumar Coca">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Resumen de Compra -->
+                <div class="order-checkout-card">
+                    <h3 class="checkout-title">Resumen de tu Pedido</h3>
+                    
+                    <div class="checkout-details-list" id="checkout-list">
+                        <!-- Se llena dinámicamente -->
+                    </div>
+
+                    <div class="checkout-total-row">
+                        <span class="checkout-total-label">Total a abonar:</span>
+                        <span class="checkout-total-val" id="checkout-total">$12.000 <span class="currency-label">ARS</span></span>
+                    </div>
+
+                    <a href="#" id="whatsapp-checkout-btn" target="_blank" rel="noopener" class="btn btn-whatsapp-calc">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.73-1.45L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.59 1.977 14.113.953 11.488.953c-5.43 0-9.85 4.37-9.854 9.798-.002 1.973.518 3.9 1.5 5.62l-.982 3.585 3.693-.956zm11.458-7.71c-.265-.13-1.564-.77-1.805-.857-.242-.088-.419-.13-.596.13-.177.265-.685.857-.839 1.034-.155.177-.308.2-.573.07-.265-.13-1.12-.412-2.133-1.31-.787-.7-1.318-1.566-1.472-1.832-.155-.266-.016-.409.117-.541.12-.12.265-.31.398-.464.133-.155.177-.265.265-.443.088-.177.044-.332-.022-.464-.066-.13-.596-1.436-.816-1.967-.215-.518-.432-.447-.596-.456-.155-.008-.332-.01-.508-.01-.177 0-.464.066-.707.332-.243.265-.928.907-.928 2.21 0 1.302.95 2.56 1.08 2.738.133.177 1.87 2.854 4.53 4.002.633.273 1.127.436 1.512.559.635.2 1.213.171 1.67.102.51-.078 1.564-.638 1.785-1.257.221-.619.221-1.15.155-1.257-.067-.107-.243-.177-.508-.308z"/>
+                        </svg>
+                        Pedir por WhatsApp
+                    </a>
+
+                    <div class="delivery-notice">
+                        <span class="delivery-icon">📍</span>
+                        <p class="delivery-text">Entrega inmediata en el patio del instituto o coordinamos por la zona.</p>
                     </div>
                 </div>
             </div>
@@ -296,24 +366,24 @@
                     <!-- Card 1 -->
                     <div class="testimonial-card">
                         <div class="rating">⭐⭐⭐⭐⭐</div>
-                        <p class="testimonial-text">"Están tremendos. El pan de miga es re tierno y no vienen secos para nada. Por $2000 es la mejor opción para almorzar en el recreo sin gastar una fortuna."</p>
+                        <p class="testimonial-text">"Están tremendos. La milanesa es súper crujiente y el pan re tierno. Por $4000 es la mejor opción para almorzar rico en el recreo sin gastar de más."</p>
                         <div class="testimonial-user">
                             <div class="user-avatar user-color-1">SR</div>
                             <div class="user-info">
-                                <span class="user-name">Sofía R.</span>
-                                <span class="user-tag">Estudiante de Diseño</span>
+                                <span class="user-name">Leo M</span>
+                                <span class="user-tag">Ganador de la copa del mundo</span>
                             </div>
                         </div>
                     </div>
                     <!-- Card 2 -->
                     <div class="testimonial-card">
                         <div class="rating">⭐⭐⭐⭐⭐</div>
-                        <p class="testimonial-text">"Le pedí 6 sánguches para una tarde de estudio grupal en la biblioteca y nos salvaron. Amin nos los trajo al toque. El aderezo casero que tienen es un viaje de ida."</p>
+                        <p class="testimonial-text">"Pedimos sándwiches de milanesa para una tarde de estudio grupal en la biblioteca y nos salvaron. Amin nos los trajo al toque y re calientes. El aderezo casero es un viaje de ida."</p>
                         <div class="testimonial-user">
                             <div class="user-avatar user-color-2">JM</div>
                             <div class="user-info">
-                                <span class="user-name">Julián M.</span>
-                                <span class="user-tag">Estudiante de Sistemas</span>
+                                <span class="user-name">Lautaro A</span>
+                                <span class="user-tag">TDSM</span>
                             </div>
                         </div>
                     </div>
@@ -324,8 +394,8 @@
                         <div class="testimonial-user">
                             <div class="user-avatar user-color-3">CF</div>
                             <div class="user-info">
-                                <span class="user-name">Camila F.</span>
-                                <span class="user-tag">Estudiante de Adm.</span>
+                                <span class="user-name">Matias S</span>
+                                <span class="user-tag">TDSM</span>
                             </div>
                         </div>
                     </div>
@@ -372,7 +442,7 @@
         <div class="footer-container">
             <div class="footer-brand">
                 <span class="logo-text">Sánguches <span class="highlight">de Amin</span></span>
-                <p class="footer-desc">El sabor casero que acompaña tus días de estudio. Sándwiches de miga frescos, higiénicos y económicos.</p>
+                <p class="footer-desc">El sabor casero que acompaña tus días de estudio. Sándwiches de milanesa y de miga frescos, higiénicos y económicos.</p>
             </div>
             
             <div class="footer-socials">

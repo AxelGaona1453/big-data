@@ -2,29 +2,58 @@
 // CONFIGURACIÓN DEL NEGOCIO
 // ==========================================
 
-// Reemplazá este número con tu número de WhatsApp Business real (código de país + código de área + número)
-// Ejemplo para Argentina: 54 + 9 + 11 + número de 8 dígitos -> 5491123456789
+// Número de WhatsApp Business del negocio (actualizado por el usuario)
 const WHATSAPP_NUMBER = "5493704269187"; 
 
-// Precio unitario por sándwich (ARS)
-const PRICE_PER_UNIT = 2000;
+// Precios unitarios de los productos (ARS)
+const PRICES = {
+    mila: 4000,
+    miga: 2000,
+    coca: 1500
+};
+
+// ==========================================
+// ESTADO DE LA APLICACIÓN (CARRITO)
+// ==========================================
+let orderState = {
+    mila: 2,           // Cantidad inicial milanesa
+    milaType: "Carne", // 'Carne' o 'Pollo'
+    miga: 0,           // Cantidad inicial miga
+    coca: 1            // Cantidad inicial Coca-Cola Chica
+};
 
 // ==========================================
 // ELEMENTOS DEL DOM
 // ==========================================
-const btnMinus = document.getElementById("btn-minus");
-const btnPlus = document.getElementById("btn-plus");
-const calcQtyText = document.getElementById("calc-qty");
-const calcTotalText = document.getElementById("calc-total");
-const whatsappCta = document.getElementById("whatsapp-cta");
-const quickBtns = document.querySelectorAll(".quick-btn");
-const liveStockEl = document.getElementById("live-stock");
-const stockProgressBar = document.querySelector(".stock-progress-bar");
+// Milanesa
+const btnMilaMinus = document.getElementById("mila-minus");
+const btnMilaPlus = document.getElementById("mila-plus");
+const valMila = document.getElementById("qty-mila");
+const btnMilaCarne = document.getElementById("mila-type-carne");
+const btnMilaPollo = document.getElementById("mila-type-pollo");
 
-// ==========================================
-// ESTADO DE LA APLICACIÓN
-// ==========================================
-let currentQuantity = 6; // Cantidad por defecto inicial
+// Miga
+const btnMigaMinus = document.getElementById("miga-minus");
+const btnMigaPlus = document.getElementById("miga-plus");
+const valMiga = document.getElementById("qty-miga");
+
+// Coca-Cola Chica
+const btnCocaMinus = document.getElementById("coca-minus");
+const btnCocaPlus = document.getElementById("coca-plus");
+const valCoca = document.getElementById("qty-coca");
+
+// Checkout / Resumen
+const checkoutList = document.getElementById("checkout-list");
+const checkoutTotal = document.getElementById("checkout-total");
+const whatsappCheckoutBtn = document.getElementById("whatsapp-checkout-btn");
+
+// Stock (Urgencia) — Milanesa
+const liveStockMilaEl = document.getElementById("live-stock-mila");
+const stockBarMila = document.getElementById("stock-bar-mila");
+
+// Stock (Urgencia) — Miga
+const liveStockMigaEl = document.getElementById("live-stock-miga");
+const stockBarMiga = document.getElementById("stock-bar-miga");
 
 // ==========================================
 // FUNCIONES Y LÓGICA
@@ -35,118 +64,367 @@ function formatCurrency(number) {
     return new Intl.NumberFormat('es-AR').format(number);
 }
 
-// Actualiza todos los valores en la interfaz y regenera el enlace de WhatsApp
+// Actualiza la calculadora completa y el resumen del pedido
 function updateCalculator() {
-    // Calcular Total
-    const totalAmount = currentQuantity * PRICE_PER_UNIT;
+    // 1. Calcular totales parciales y total general
+    const totalMila = orderState.mila * PRICES.mila;
+    const totalMiga = orderState.miga * PRICES.miga;
+    const totalCoca = orderState.coca * PRICES.coca;
+    const totalAmount = totalMila + totalMiga + totalCoca;
+    const totalQty = orderState.mila + orderState.miga + orderState.coca;
+
+    // 2. Actualizar contadores en pantalla
+    valMila.textContent = orderState.mila;
+    valMiga.textContent = orderState.miga;
+    valCoca.textContent = orderState.coca;
+
+    // 3. Habilitar/Deshabilitar botones de steppers (Límites de 0 a 30)
+    btnMilaMinus.disabled = orderState.mila <= 0;
+    btnMilaPlus.disabled = orderState.mila >= 30;
+
+    btnMigaMinus.disabled = orderState.miga <= 0;
+    btnMigaPlus.disabled = orderState.miga >= 30;
+
+    btnCocaMinus.disabled = orderState.coca <= 0;
+    btnCocaPlus.disabled = orderState.coca >= 30;
+
+    // 4. Sincronizar selección de variedad de Milanesa (Carne / Pollo)
+    if (orderState.milaType === "Carne") {
+        btnMilaCarne.classList.add("active");
+        btnMilaPollo.classList.remove("active");
+    } else {
+        btnMilaCarne.classList.remove("active");
+        btnMilaPollo.classList.add("active");
+    }
+
+    // 5. Renderizar lista detallada en el Resumen
+    checkoutList.innerHTML = "";
     
-    // Formatear Textos
-    const formattedTotal = formatCurrency(totalAmount);
-    
-    // Actualizar Textos en pantalla
-    calcQtyText.textContent = currentQuantity;
-    calcTotalText.innerHTML = `$${formattedTotal} <span class="currency-label">ARS</span>`;
-    
-    // Generar Mensaje de WhatsApp
-    const message = `Hola Amin! Quiero hacer un pedido de ${currentQuantity} sándwich${currentQuantity > 1 ? 'es' : ''} de miga de Jamón y Queso (Total: $${formattedTotal} ARS). ¿Están listos para retirar?`;
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
-    
-    // Actualizar botón de WhatsApp
-    whatsappCta.href = whatsappUrl;
-    whatsappCta.innerHTML = `
-        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.73-1.45L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.59 1.977 14.113.953 11.488.953c-5.43 0-9.85 4.37-9.854 9.798-.002 1.973.518 3.9 1.5 5.62l-.982 3.585 3.693-.956zm11.458-7.71c-.265-.13-1.564-.77-1.805-.857-.242-.088-.419-.13-.596.13-.177.265-.685.857-.839 1.034-.155.177-.308.2-.573.07-.265-.13-1.12-.412-2.133-1.31-.787-.7-1.318-1.566-1.472-1.832-.155-.266-.016-.409.117-.541.12-.12.265-.31.398-.464.133-.155.177-.265.265-.443.088-.177.044-.332-.022-.464-.066-.13-.596-1.436-.816-1.967-.215-.518-.432-.447-.596-.456-.155-.008-.332-.01-.508-.01-.177 0-.464.066-.707.332-.243.265-.928.907-.928 2.21 0 1.302.95 2.56 1.08 2.738.133.177 1.87 2.854 4.53 4.002.633.273 1.127.436 1.512.559.635.2 1.213.171 1.67.102.51-.078 1.564-.638 1.785-1.257.221-.619.221-1.15.155-1.257-.067-.107-.243-.177-.508-.308z"/>
-        </svg>
-        Pedir ${currentQuantity} Sánguche${currentQuantity > 1 ? 's' : ''} ($${formattedTotal} ARS)
-    `;
-    
-    // Sincronizar selección activa de los botones rápidos
-    quickBtns.forEach(btn => {
-        const qty = parseInt(btn.getAttribute("data-qty"), 10);
-        if (qty === currentQuantity) {
-            btn.classList.add("active");
-        } else {
-            btn.classList.remove("active");
+    if (totalQty === 0) {
+        checkoutList.innerHTML = `<div class="checkout-empty-msg">Tu pedido está vacío. ¡Agregá algún sánguche o bebida arriba!</div>`;
+    } else {
+        if (orderState.mila > 0) {
+            checkoutList.innerHTML += `
+                <div class="checkout-item-row">
+                    <span class="checkout-item-name">${orderState.mila}x Sánguche de Milanesa (${orderState.milaType})</span>
+                    <span class="checkout-item-price">$${formatCurrency(totalMila)} ARS</span>
+                </div>
+            `;
         }
-    });
+        if (orderState.miga > 0) {
+            checkoutList.innerHTML += `
+                <div class="checkout-item-row">
+                    <span class="checkout-item-name">${orderState.miga}x Sánguche de Miga</span>
+                    <span class="checkout-item-price">$${formatCurrency(totalMiga)} ARS</span>
+                </div>
+            `;
+        }
+        if (orderState.coca > 0) {
+            checkoutList.innerHTML += `
+                <div class="checkout-item-row">
+                    <span class="checkout-item-name">${orderState.coca}x Coca-Cola Chica</span>
+                    <span class="checkout-item-price">$${formatCurrency(totalCoca)} ARS</span>
+                </div>
+            `;
+        }
+    }
+
+    // 6. Actualizar precio total final en la tarjeta
+    checkoutTotal.innerHTML = `$${formatCurrency(totalAmount)} <span class="currency-label">ARS</span>`;
+
+    // 7. Configurar enlace y estado del botón de WhatsApp
+    if (totalQty === 0) {
+        whatsappCheckoutBtn.classList.add("disabled");
+        whatsappCheckoutBtn.removeAttribute("href");
+        whatsappCheckoutBtn.innerHTML = `
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.73-1.45L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.59 1.977 14.113.953 11.488.953c-5.43 0-9.85 4.37-9.854 9.798-.002 1.973.518 3.9 1.5 5.62l-.982 3.585 3.693-.956zm11.458-7.71c-.265-.13-1.564-.77-1.805-.857-.242-.088-.419-.13-.596.13-.177.265-.685.857-.839 1.034-.155.177-.308.2-.573.07-.265-.13-1.12-.412-2.133-1.31-.787-.7-1.318-1.566-1.472-1.832-.155-.266-.016-.409.117-.541.12-.12.265-.31.398-.464.133-.155.177-.265.265-.443.088-.177.044-.332-.022-.464-.066-.13-.596-1.436-.816-1.967-.215-.518-.432-.447-.596-.456-.155-.008-.332-.01-.508-.01-.177 0-.464.066-.707.332-.243.265-.928.907-.928 2.21 0 1.302.95 2.56 1.08 2.738.133.177 1.87 2.854 4.53 4.002.633.273 1.127.436 1.512.559.635.2 1.213.171 1.67.102.51-.078 1.564-.638 1.785-1.257.221-.619.221-1.15.155-1.257-.067-.107-.243-.177-.508-.308z"/>
+            </svg>
+            Agregá productos para pedir
+        `;
+    } else {
+        whatsappCheckoutBtn.classList.remove("disabled");
+        
+        // Redactar mensaje de WhatsApp
+        let messageText = "Hola Amin! Quiero hacer un pedido:\n";
+        
+        if (orderState.mila > 0) {
+            messageText += `• ${orderState.mila} Sánguche${orderState.mila > 1 ? 's' : ''} de Milanesa de ${orderState.milaType} ($${formatCurrency(totalMila)} ARS)\n`;
+        }
+        if (orderState.miga > 0) {
+            messageText += `• ${orderState.miga} Sánguche${orderState.miga > 1 ? 's' : ''} de Miga ($${formatCurrency(totalMiga)} ARS)\n`;
+        }
+        if (orderState.coca > 0) {
+            messageText += `• ${orderState.coca} Coca-Cola Chica${orderState.coca > 1 ? 's' : ''} ($${formatCurrency(totalCoca)} ARS)\n`;
+        }
+        
+        messageText += `\nTotal a abonar: $${formatCurrency(totalAmount)} ARS. ¿Están listos para retirar?`;
+        
+        const encodedMessage = encodeURIComponent(messageText);
+        whatsappCheckoutBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+        
+        whatsappCheckoutBtn.innerHTML = `
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.73-1.45L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.59 1.977 14.113.953 11.488.953c-5.43 0-9.85 4.37-9.854 9.798-.002 1.973.518 3.9 1.5 5.62l-.982 3.585 3.693-.956zm11.458-7.71c-.265-.13-1.564-.77-1.805-.857-.242-.088-.419-.13-.596.13-.177.265-.685.857-.839 1.034-.155.177-.308.2-.573.07-.265-.13-1.12-.412-2.133-1.31-.787-.7-1.318-1.566-1.472-1.832-.155-.266-.016-.409.117-.541.12-.12.265-.31.398-.464.133-.155.177-.265.265-.443.088-.177.044-.332-.022-.464-.066-.13-.596-1.436-.816-1.967-.215-.518-.432-.447-.596-.456-.155-.008-.332-.01-.508-.01-.177 0-.464.066-.707.332-.243.265-.928.907-.928 2.21 0 1.302.95 2.56 1.08 2.738.133.177 1.87 2.854 4.53 4.002.633.273 1.127.436 1.512.559.635.2 1.213.171 1.67.102.51-.078 1.564-.638 1.785-1.257.221-.619.221-1.15.155-1.257-.067-.107-.243-.177-.508-.308z"/>
+            </svg>
+            Pedir Pedido ($${formatCurrency(totalAmount)} ARS) por WhatsApp
+        `;
+    }
 }
 
 // ==========================================
-// CONTROLADORES DE EVENTOS
+// REGISTRO DE EVENTOS (LISTENERS)
 // ==========================================
 
-// Stepper Sumar
-btnPlus.addEventListener("click", () => {
-    currentQuantity++;
-    updateCalculator();
+// Eventos Milanesa
+btnMilaPlus.addEventListener("click", () => {
+    if (orderState.mila < 30) {
+        orderState.mila++;
+        updateCalculator();
+    }
 });
-
-// Stepper Restar
-btnMinus.addEventListener("click", () => {
-    if (currentQuantity > 1) {
-        currentQuantity--;
+btnMilaMinus.addEventListener("click", () => {
+    if (orderState.mila > 0) {
+        orderState.mila--;
         updateCalculator();
     }
 });
 
-// Botones rápidos (packs)
-quickBtns.forEach(btn => {
-    btn.addEventListener("click", (e) => {
-        // Encontrar el botón contenedor en caso de hacer click en los hijos (strong o span)
-        const targetBtn = e.target.closest(".quick-btn");
-        if (targetBtn) {
-            const qty = parseInt(targetBtn.getAttribute("data-qty"), 10);
-            currentQuantity = qty;
-            updateCalculator();
+// Selector Carne/Pollo
+btnMilaCarne.addEventListener("click", () => {
+    orderState.milaType = "Carne";
+    updateCalculator();
+});
+btnMilaPollo.addEventListener("click", () => {
+    orderState.milaType = "Pollo";
+    updateCalculator();
+});
+
+// Eventos Miga
+btnMigaPlus.addEventListener("click", () => {
+    if (orderState.miga < 30) {
+        orderState.miga++;
+        updateCalculator();
+    }
+});
+btnMigaMinus.addEventListener("click", () => {
+    if (orderState.miga > 0) {
+        orderState.miga--;
+        updateCalculator();
+    }
+});
+
+// Eventos Coca-Cola
+btnCocaPlus.addEventListener("click", () => {
+    if (orderState.coca < 30) {
+        orderState.coca++;
+        updateCalculator();
+    }
+});
+btnCocaMinus.addEventListener("click", () => {
+    if (orderState.coca > 0) {
+        orderState.coca--;
+        updateCalculator();
+    }
+});
+
+// ==========================================
+// HERO CAROUSEL (Transición auto cada 20s)
+// ==========================================
+function initHeroCarousel() {
+    const slides = [
+        {
+            slideId: "hero-slide-mila",
+            imgId: "hero-img-mila",
+            indicatorId: "hero-ind-mila",
+            overlayTitle: "¡El preferido!",
+            overlayDesc: "Milanesa de Carne o Pollo"
+        },
+        {
+            slideId: "hero-slide-miga",
+            imgId: "hero-img-miga",
+            indicatorId: "hero-ind-miga",
+            overlayTitle: "¡El clásico!",
+            overlayDesc: "Miga de Jamón & Queso"
+        }
+    ];
+
+    const overlayTitleEl = document.getElementById("hero-overlay-title");
+    const overlayDescEl = document.getElementById("hero-overlay-desc");
+    let currentSlide = 0;
+    let autoTimer = null;
+
+    function goToSlide(index) {
+        // Desactivar todo
+        slides.forEach((s) => {
+            document.getElementById(s.slideId).classList.remove("hero-slide-active");
+            document.getElementById(s.imgId).classList.remove("hero-img-active");
+            document.getElementById(s.indicatorId).classList.remove("active");
+        });
+
+        // Activar slide actual
+        const target = slides[index];
+        document.getElementById(target.slideId).classList.add("hero-slide-active");
+        document.getElementById(target.imgId).classList.add("hero-img-active");
+        document.getElementById(target.indicatorId).classList.add("active");
+
+        // Actualizar overlay badge
+        if (overlayTitleEl) overlayTitleEl.textContent = target.overlayTitle;
+        if (overlayDescEl) overlayDescEl.textContent = target.overlayDesc;
+
+        currentSlide = index;
+    }
+
+    function nextSlide() {
+        const next = (currentSlide + 1) % slides.length;
+        goToSlide(next);
+    }
+
+    function startAutoRotation() {
+        stopAutoRotation();
+        autoTimer = setInterval(nextSlide, 20000); // 20 segundos
+    }
+
+    function stopAutoRotation() {
+        if (autoTimer) {
+            clearInterval(autoTimer);
+            autoTimer = null;
+        }
+    }
+
+    // Click en indicadores manuales
+    slides.forEach((s, i) => {
+        const indicator = document.getElementById(s.indicatorId);
+        if (indicator) {
+            indicator.addEventListener("click", () => {
+                goToSlide(i);
+                startAutoRotation(); // Reiniciar timer al hacer click manual
+            });
         }
     });
-});
+
+    // Arrancar
+    goToSlide(0);
+    startAutoRotation();
+}
 
 // ==========================================
 // SIMULADOR DE STOCK EN TIEMPO REAL (URGENCIA)
 // ==========================================
 function initStockSimulation() {
-    // Definir stock inicial entre 6 y 10 unidades
-    let stock = Math.floor(Math.random() * (10 - 6 + 1)) + 6;
     const maxStock = 30;
 
-    // Función para actualizar barra y texto
-    function updateStockUI() {
-        liveStockEl.textContent = stock;
-        const percentage = (stock / maxStock) * 100;
-        stockProgressBar.style.width = `${percentage}%`;
-        
-        // Agregar efecto visual rápido en el contador al cambiar
-        liveStockEl.classList.add("highlight-yellow");
-        setTimeout(() => {
-            liveStockEl.classList.remove("highlight-yellow");
-        }, 800);
+    // Simulador genérico reutilizable
+    function simulateProduct(stockEl, barEl, initialStock) {
+        let stock = initialStock;
+
+        function updateUI() {
+            if (stockEl) stockEl.textContent = stock;
+            if (barEl) {
+                const pct = (stock / maxStock) * 100;
+                barEl.style.width = `${pct}%`;
+            }
+            if (stockEl) {
+                stockEl.classList.add("highlight-yellow");
+                setTimeout(() => {
+                    stockEl.classList.remove("highlight-yellow");
+                }, 800);
+            }
+        }
+
+        updateUI();
+
+        const loop = () => {
+            const delay = (Math.floor(Math.random() * 50) + 20) * 1000;
+            setTimeout(() => {
+                if (stock > 2) {
+                    stock--;
+                    updateUI();
+                    loop();
+                }
+            }, delay);
+        };
+        loop();
     }
 
-    // Inicializar UI
-    updateStockUI();
+    // Milanesa: arranca entre 8 y 14
+    simulateProduct(
+        liveStockMilaEl,
+        stockBarMila,
+        Math.floor(Math.random() * 7) + 8
+    );
 
-    // Simular que el stock disminuye aleatoriamente después de cierto tiempo para urgencia
-    const simulateStockSale = () => {
-        // Tiempo aleatorio entre 15 y 45 segundos
-        const randomTime = (Math.floor(Math.random() * 30) + 15) * 1000;
-        
-        setTimeout(() => {
-            if (stock > 2) {
-                stock--;
-                updateStockUI();
-                simulateStockSale(); // Volver a programar
-            }
-        }, randomTime);
-    };
-
-    // Comenzar simulación después del primer minuto de visualización
-    simulateStockSale();
+    // Miga: arranca entre 10 y 18
+    simulateProduct(
+        liveStockMigaEl,
+        stockBarMiga,
+        Math.floor(Math.random() * 9) + 10
+    );
 }
 
 // ==========================================
-// CONTROL DE MODO CLARO / OSCURO (THEME)
+// STOCK BANNER TOGGLE (Rotación cada 10s y toggle manual)
+// ==========================================
+function initStockCarousel() {
+    const btnMila = document.getElementById("stock-toggle-btn-mila");
+    const btnMiga = document.getElementById("stock-toggle-btn-miga");
+    const cardMila = document.getElementById("stock-card-mila");
+    const cardMiga = document.getElementById("stock-card-miga");
+
+    if (!btnMila || !btnMiga || !cardMila || !cardMiga) return;
+
+    let currentStockTab = "mila"; // 'mila' o 'miga'
+    let stockTimer = null;
+
+    function setTab(tab) {
+        currentStockTab = tab;
+        if (tab === "mila") {
+            btnMila.classList.add("active");
+            btnMiga.classList.remove("active");
+            cardMila.classList.add("stock-display-active");
+            cardMiga.classList.remove("stock-display-active");
+        } else {
+            btnMila.classList.remove("active");
+            btnMiga.classList.add("active");
+            cardMila.classList.remove("stock-display-active");
+            cardMiga.classList.add("stock-display-active");
+        }
+    }
+
+    function rotateTab() {
+        const nextTab = currentStockTab === "mila" ? "miga" : "mila";
+        setTab(nextTab);
+    }
+
+    function startAutoRotate() {
+        stopAutoRotate();
+        stockTimer = setInterval(rotateTab, 10000); // 10 segundos
+    }
+
+    function stopAutoRotate() {
+        if (stockTimer) {
+            clearInterval(stockTimer);
+            stockTimer = null;
+        }
+    }
+
+    btnMila.addEventListener("click", () => {
+        setTab("mila");
+        startAutoRotate();
+    });
+
+    btnMiga.addEventListener("click", () => {
+        setTab("miga");
+        startAutoRotate();
+    });
+
+    // Iniciar con Milanesa por defecto
+    setTab("mila");
+    startAutoRotate();
+}
+
+// ==========================================
+// MODO CLARO / OSCURO (THEME)
 // ==========================================
 function initThemeToggle() {
     const themeToggleBtn = document.getElementById("theme-toggle");
@@ -165,6 +443,8 @@ function initThemeToggle() {
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
     updateCalculator();
+    initHeroCarousel();
     initStockSimulation();
+    initStockCarousel();
     initThemeToggle();
 });
