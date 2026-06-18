@@ -55,17 +55,19 @@ export function Hero() {
             </div>
           ))}
 
-          <div className="hero-carousel-indicators">
-            {HERO_SLIDES.map((slide, i) => (
-              <button
-                key={slide.id}
-                type="button"
-                className={`hero-indicator${i === slideActivo ? " active" : ""}`}
-                aria-label={slide.etiquetaIndicador}
-                onClick={() => irASlide(i)}
-              ></button>
-            ))}
-          </div>
+          {HERO_SLIDES.length > 1 && (
+            <div className="hero-carousel-indicators">
+              {HERO_SLIDES.map((slide, i) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  className={`hero-indicator${i === slideActivo ? " active" : ""}`}
+                  aria-label={slide.etiquetaIndicador}
+                  onClick={() => irASlide(i)}
+                ></button>
+              ))}
+            </div>
+          )}
 
           <div className="hero-cta-group">
             <a href="#calculator" className="btn btn-primary btn-lg">

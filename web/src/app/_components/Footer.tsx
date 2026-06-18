@@ -11,7 +11,7 @@ export function Footer() {
           </span>
           <p className="footer-desc">
             El sabor casero que acompaña tus días de estudio. Sándwiches de
-            milanesa y de miga frescos, higiénicos y económicos.
+            miga frescos, higiénicos y económicos.
           </p>
         </div>
 

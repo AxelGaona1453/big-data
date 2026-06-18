@@ -27,7 +27,7 @@ src/
 │   ├── menu/             # Catálogo: única fuente de verdad de productos y precios
 │   ├── pedido/           # Carrito: steppers, resumen, link de WhatsApp pre-armado
 │   ├── stock/            # Banner de urgencia con stock simulado en tiempo real
-│   ├── hero/             # Carousel principal milanesa/miga
+│   ├── hero/             # Sección principal de sánguches de miga
 │   ├── tema/             # Modo claro/oscuro con persistencia en localStorage
 │   ├── testimonios/      # Reseñas de compañeros
 │   └── faq/              # Preguntas frecuentes

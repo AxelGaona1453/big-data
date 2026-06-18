@@ -1295,6 +1295,9 @@ img {
     grid-template-columns: 1fr;
     gap: 2rem;
     margin-bottom: 3rem;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .menu-item-card {
@@ -1332,20 +1335,6 @@ img {
     transform: scale(1.05);
 }
 
-.coke-svg-placeholder {
-    height: 100%;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #e51e1e 0%, #b11111 100%);
-}
-
-.coke-emoji {
-    font-size: 5rem;
-    animation: statusPulse 3s infinite ease-in-out;
-}
-
 .menu-item-badge {
     position: absolute;
     top: 1rem;
@@ -1379,46 +1368,10 @@ img {
     line-height: 1.5;
 }
 
-.type-selector-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 0.5rem;
-    border-top: 1px dashed var(--border-color);
-}
-
 .control-label {
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--text-muted);
-}
-
-.type-selectors {
-    display: flex;
-    gap: 0.5rem;
-    background-color: var(--bg-cream);
-    padding: 0.25rem;
-    border-radius: 999px;
-    border: 1px solid var(--border-color);
-}
-
-.type-btn {
-    border: none;
-    background: none;
-    font-family: var(--font-headings);
-    font-weight: 700;
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    padding: 0.4rem 1.2rem;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: var(--transition-smooth);
-}
-
-.type-btn.active {
-    background-color: var(--primary);
-    color: var(--text-light);
-    box-shadow: var(--shadow-sm);
 }
 
 .menu-item-controls {
@@ -1575,7 +1528,7 @@ img {
    ========================================================================== */
 @media (min-width: 768px) {
     .menu-products-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: 1fr;
         gap: 2rem;
     }
     

@@ -14,11 +14,11 @@ const datosEstructurados = {
   "@type": "FoodEstablishment",
   name: SITE_NAME,
   url: SITE_URL,
-  image: `${SITE_URL}/sanguche_milanesa.png`,
+  image: `${SITE_URL}/sanguches_miga.png`,
   servesCuisine: "Sándwiches",
   priceRange: "$",
   description:
-    "Emprendimiento estudiantil de sándwiches de milanesa y de miga artesanales con pedidos por WhatsApp.",
+    "Emprendimiento estudiantil de sándwiches de miga artesanales con pedidos por WhatsApp.",
   makesOffer: Object.values(PRODUCTOS).map((producto) => ({
     "@type": "Offer",
     itemOffered: { "@type": "MenuItem", name: producto.nombre },

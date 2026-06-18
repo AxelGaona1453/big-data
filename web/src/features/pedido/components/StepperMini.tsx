@@ -5,7 +5,7 @@ import { CANTIDAD_MAXIMA } from "../types";
 
 interface Props {
   valor: number;
-  /** Para los aria-labels: "Restar Milanesa", "Sumar Coca", etc. */
+  /** Para los aria-labels: "Restar Miga", "Sumar Miga", etc. */
   nombreProducto: string;
   onRestar: () => void;
   onSumar: () => void;

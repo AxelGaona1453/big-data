@@ -18,14 +18,12 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Sánguches de Amin | Sándwiches de Milanesa y Miga Frescos",
+  title: "Sánguches de Amin | Sándwiches de Miga Frescos",
   description:
-    "Sánguches de Amin - Sándwiches de milanesa crujientes y de miga artesanales, frescos y sabrosos en el instituto. ¡Pedí el tuyo y una Coca Chica por WhatsApp!",
+    "Sánguches de Amin - Sándwiches de miga artesanales de Jamón & Queso, frescos y sabrosos en el instituto. ¡Pedí el tuyo por WhatsApp!",
   keywords: [
     "sanguches",
-    "sandwiches de milanesa",
     "sandwiches de miga",
-    "coca cola",
     "comida estudiante",
     "la plata",
     "buenos aires",
@@ -36,10 +34,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_AR",
     siteName: SITE_NAME,
-    title: "Sánguches de Amin | Milanesas y Miga frescos al instante",
+    title: "Sánguches de Amin | Miga fresca al instante",
     description:
-      "Sándwiches de milanesa crujientes y de miga tiernos, hechos hoy mismo. ¡Desde $2000 ARS!",
-    images: ["/sanguche_milanesa.png"],
+      "Sándwiches de miga artesanales de Jamón & Queso, hechos hoy mismo. ¡Desde $2000 ARS!",
+    images: ["/sanguches_miga.png"],
   },
 };
 

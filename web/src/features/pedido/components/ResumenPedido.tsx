@@ -20,41 +20,19 @@ export function ResumenPedido({ pedido, totales, linkWhatsApp }: Props) {
       <div className="checkout-details-list">
         {totales.unidades === 0 ? (
           <div className="checkout-empty-msg">
-            Tu pedido está vacío. ¡Agregá algún sánguche o bebida arriba!
+            Tu pedido está vacío. ¡Agregá algún sánguche de miga arriba!
           </div>
         ) : (
-          <>
-            {pedido.mila > 0 && (
-              <div className="checkout-item-row">
-                <span className="checkout-item-name">
-                  {pedido.mila}x Sánguche de Milanesa ({pedido.milaVariedad})
-                </span>
-                <span className="checkout-item-price">
-                  ${formatCurrency(totales.mila)} ARS
-                </span>
-              </div>
-            )}
-            {pedido.miga > 0 && (
-              <div className="checkout-item-row">
-                <span className="checkout-item-name">
-                  {pedido.miga}x Sánguche de Miga
-                </span>
-                <span className="checkout-item-price">
-                  ${formatCurrency(totales.miga)} ARS
-                </span>
-              </div>
-            )}
-            {pedido.coca > 0 && (
-              <div className="checkout-item-row">
-                <span className="checkout-item-name">
-                  {pedido.coca}x Coca-Cola Chica
-                </span>
-                <span className="checkout-item-price">
-                  ${formatCurrency(totales.coca)} ARS
-                </span>
-              </div>
-            )}
-          </>
+          pedido.miga > 0 && (
+            <div className="checkout-item-row">
+              <span className="checkout-item-name">
+                {pedido.miga}x Sánguche de Miga
+              </span>
+              <span className="checkout-item-price">
+                ${formatCurrency(totales.miga)} ARS
+              </span>
+            </div>
+          )
         )}
       </div>
 
